@@ -6,6 +6,7 @@ from .fire_model_raster import FireModel as FireModelRaster
 from .game_of_life import GameOfLife, PATTERNS
 from .game_of_life_raster import GameOfLife as GameOfLifeRaster
 from .growth import Growth
+from .life_patterns import TERRAME_LIFE_PATTERNS, life_grid, life_pattern
 from .interspecific_competition import InterspecificCompetition, Species
 from .oscillator import Oscillator
 from .parasit import Parasit
@@ -26,6 +27,9 @@ __all__ = [
     "PATTERNS",
     "GameOfLifeRaster",
     "Growth",
+    "TERRAME_LIFE_PATTERNS",
+    "life_grid",
+    "life_pattern",
     "InterspecificCompetition",
     "Species",
     "Oscillator",

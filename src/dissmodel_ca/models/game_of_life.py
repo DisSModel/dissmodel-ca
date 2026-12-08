@@ -3,11 +3,11 @@ from __future__ import annotations
 import random
 from typing import Any
 
-from dissmodel.geo import FillStrategy, fill
-from dissmodel.geo import CellularAutomaton
+import numpy as np
+from dissmodel.geo import CellularAutomaton, FillStrategy, fill
 
 from ._neighborhood import grid_neighbors
-
+from .life_patterns import life_grid
 
 # ---------------------------------------------------------------------------
 # Built-in patterns
@@ -186,6 +186,32 @@ class GameOfLife(CellularAutomaton):
                 start_x=start_x,
                 start_y=start_y,
             )
+
+    def initialize_terrame_pattern(self, name: str | list[str]) -> None:
+        """
+        Start from one of TerraME's patterns, centered as in ``Life.lua``.
+
+        Parameters
+        ----------
+        name : str or list of str
+            A key of
+            :data:`~dissmodel_ca.models.life_patterns.TERRAME_LIFE_PATTERNS`
+            (``"glider"``, ``"pulsar"``, ``"25P3H1"``, ...) or the rows of a
+            pattern (``X`` alive, space dead).
+
+        Notes
+        -----
+        Assumes a square grid made by ``vector_grid``, whose index gives each
+        cell's row and column. Every cell outside the pattern is set dead.
+        """
+        from dissmodel.geo import parse_idx
+
+        dim = round(len(self.gdf) ** 0.5)
+        grid = life_grid(dim, name)
+        pos = [parse_idx(i) for i in self.gdf.index]
+        rows = np.array([p.row for p in pos])
+        cols = np.array([p.col for p in pos])
+        self.gdf[self.state_attr] = grid[rows, cols]
 
     def rule(self, idx: Any) -> int:
         """

@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] — branch `feat/terrame-full-coverage`
+
+- `life_patterns`: the 13 Game of Life patterns of TerraME `ca` 0.5.9
+  (`data/*.life`, transcribed with their bounding boxes) as
+  `TERRAME_LIFE_PATTERNS`, with `life_pattern`, `insert_pattern` and
+  `life_grid` (ports of `getLife` and `insertPattern` of
+  `lua/LifePatterns.lua`, and of the centering in `Life.lua`).
+- `GameOfLife.initialize_terrame_pattern(name)` (vector and raster). For the
+  glider and the rPentomino, which have golden trajectories in
+  terrame-goldens v0.1.0, the centered pattern equals TerraME's step 0, and
+  the run from it matches all 100 steps. The other eleven patterns will be
+  compared with terrame-goldens v0.2.0.
+
 ## [0.2.0] — 2026-10-22
 
 Six models now follow the TerraME `ca` package (https://github.com/terrame/ca),

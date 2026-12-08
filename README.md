@@ -59,7 +59,7 @@ jupyter lab examples/notebooks/ca_game_of_life.ipynb
 
 | Model | Substrate | Description |
 |:---|:---|:---|
-| `GameOfLife` | Vector / Raster | Classic Conway's simulation. |
+| `GameOfLife` | Vector / Raster | Classic Conway's simulation; `initialize_terrame_pattern(name)` starts from one of the 13 patterns of TerraME's `ca` (`TERRAME_LIFE_PATTERNS`), centered as in `Life.lua`. |
 | `FireModel` | Vector / Raster | Forest fire spread with probabilistic regrowth. |
 | `Snow` | Vector | Snowfall accumulation and gravity dynamics. |
 | `Growth` | Vector | Stochastic radial growth. |
