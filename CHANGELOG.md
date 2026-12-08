@@ -12,6 +12,16 @@
   terrame-goldens v0.1.0, the centered pattern equals TerraME's step 0, and
   the run from it matches all 100 steps. The other eleven patterns will be
   compared with terrame-goldens v0.2.0.
+- `BandedVegetation`, `DaisyWorld` and `Influenza`: the last three models of
+  TerraME `ca` 0.5.9, written from the Lua code. With them, every model of
+  `ca` has a port (15 of 15). Details that decide how they can be compared
+  are in their docstrings: the order of the cells of a row in
+  `BandedVegetation` comes from Lua's `table.sort`, which does not define
+  the order of equal elements; `DaisyWorld` calls `Random{seed = 1}`, which
+  in TerraME resets the generator of the whole simulation, so all its runs
+  are the same; `Influenza` keeps two oddities of the Lua code
+  (`infected_time` never reset, a comparison with an attribute that does
+  not exist).
 
 ## [0.2.0] — 2026-10-22
 

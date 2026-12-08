@@ -67,6 +67,9 @@ jupyter lab examples/notebooks/ca_game_of_life.ipynb
 | `Excitable` | Vector | Excitable medium waves (spiral/ring patterns). |
 | `Parasit` | Vector | Host-parasit spatial dynamics. |
 | `Interspecific` | Vector | Grass species competition model. |
+| `BandedVegetation` | Raster | Rain, runoff down a slope and plant survival (TerraME `ca`). |
+| `DaisyWorld` | Raster | Daisies that heat or cool the soil (the cellular Daisyworld of TerraME `ca`). |
+| `Influenza` | Raster + agents | Infection of a tissue, cell division and immune agents (TerraME `ca`). |
 
 ---
 
