@@ -39,10 +39,15 @@ Order of the cells in a row
 ---------------------------
 All the cells of a row have the same elevation, and ``waterPartition`` moves
 water between them, so the result depends on the order in which they are
-visited. TerraME takes that order from Lua's ``table.sort``, which is not
-stable and does not define the order of equal elements. This port visits
-each row from left to right (``x`` ascending). Where TerraME's order differs,
-the grids differ from step 1 on, so compare by distribution.
+visited: an empty cell ends its turn with 10 units, below the germination
+threshold, and only becomes a plant if a plant of its row gives it water
+after its turn. TerraME takes the order from ``table.sort`` over the cells
+in the order ``CellularSpace`` creates them (``x`` outer, ``y`` inner). Lua's
+sort is not stable, but in Lua 5.3 it is deterministic here, and
+``cell_order="terrame"`` (the default) reproduces it
+(:func:`~dissmodel_ca.models._lua_sort.lua53_sort`): with it, the port
+matches terrame-goldens v0.2.0 in every cell at every step.
+``cell_order="rows"`` visits each row from left to right instead.
 
 Defaults (the minimum of each ``Choice``, as in TerraME): ``plant_cover =
 0.01``, ``dry_coeff = 1.2``, ``wet_coeff = 0.6``; ``rainfall = 100``,
@@ -55,6 +60,8 @@ from enum import IntEnum
 import numpy as np
 from dissmodel.core import Model
 from dissmodel.geo.raster.backend import RasterBackend
+
+from ._lua_sort import lua53_sort
 
 
 class VegetationState(IntEnum):
@@ -89,6 +96,9 @@ class BandedVegetation(Model):
         Default ``True`` each.
     seed : int
         Seed of :meth:`initialize`. Default 42.
+    cell_order : {"terrame", "rows"}
+        Order of the cells in :meth:`execute`'s water partition: TerraME's
+        (default) or each row from left to right.
     """
 
     def setup(
@@ -103,6 +113,7 @@ class BandedVegetation(Model):
         distribute_to_second_neighbors: bool = True,
         rain_decrease: bool = True,
         seed: int = 42,
+        cell_order: str = "terrame",
     ) -> None:
         if backend is None:
             backend = RasterBackend(shape=(50, 50))
@@ -119,11 +130,22 @@ class BandedVegetation(Model):
 
         ny, nx = backend.shape
         self.shape = (ny, nx)
+        self.order = self._order(cell_order)
         rows = np.arange(ny).reshape(-1, 1)
         backend.set("elevation", np.broadcast_to(50 - rows, (ny, nx)).astype(np.int64))
         backend.set("water", np.zeros((ny, nx), dtype=np.float64))
         if "state" not in backend.arrays:
             self.initialize()
+
+    def _order(self, cell_order: str) -> list[tuple[int, int]]:
+        """Cells ``(y, x)`` in the order of the water partition."""
+        ny, nx = self.shape
+        if cell_order == "rows":
+            return [(y, x) for y in range(ny) for x in range(nx)]
+        if cell_order != "terrame":
+            raise ValueError(f"cell_order must be 'terrame' or 'rows', not {cell_order!r}")
+        cells = [(y, x) for x in range(nx) for y in range(ny)]  # CellularSpace's order
+        return lua53_sort(cells, lambda c1, c2: (50 - c1[0]) > (50 - c2[0]))
 
     def initialize(self) -> None:
         """Each cell has plants with probability :attr:`plant_cover`."""
@@ -180,11 +202,9 @@ class BandedVegetation(Model):
 
         water += self.rainfall
 
-        # Trajectory sorted by elevation, highest first; rows left to right.
-        nx = self.shape[1]
-        for y in np.argsort(-elev[:, 0], kind="stable"):
-            for x in range(nx):
-                self._partition(water, state, elev, int(y), x)
+        # Trajectory sorted by elevation, highest first (see the module docstring).
+        for y, x in self.order:
+            self._partition(water, state, elev, y, x)
 
         threshold = self.rainfall_plant_survival
         dies = (water < self.dry_coeff * threshold) & (state == PLANTS)

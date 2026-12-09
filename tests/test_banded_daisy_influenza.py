@@ -4,6 +4,11 @@ Rules of BandedVegetation, DaisyWorld and Influenza (ports of TerraME ``ca``
 """
 from __future__ import annotations
 
+import csv
+import gzip
+import hashlib
+from pathlib import Path
+
 import numpy as np
 import pytest
 from dissmodel.core import Environment
@@ -137,3 +142,39 @@ def test_influenza_one_immune_agent_by_default():
     m = Influenza(seed=1)
     assert m.base_imm_cell == 1 and len(m.agents) == 1
     del env
+
+
+# -- BandedVegetation against TerraME (terrame-goldens v0.2.0) ---------------------------------
+
+GOLDEN_V020 = Path(__file__).resolve().parent / "goldens" / "v0.2.0"
+BANDED_SHA256 = "bd57317f288a441d8182709067b6c504446bbe363b5685a7e1528bf97d90997a"
+
+
+def test_banded_vegetation_matches_terrame_in_every_cell():
+    path = GOLDEN_V020 / "banded_vegetation.csv.gz"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == BANDED_SHA256
+    with gzip.open(path, "rt", newline="") as f:
+        rows = list(csv.reader(f))[1:]
+    by_step: dict[int, dict[int, list[str]]] = {}
+    for r in rows:
+        by_step.setdefault(int(r[0]), {})[int(r[1])] = r[2:]
+    ref = {t: (np.array([g[y] for y in range(50)]) == "plants").astype(np.int8)
+           for t, g in by_step.items()}
+
+    backend = RasterBackend(shape=(50, 50))
+    backend.set("state", ref[0].copy())
+    env = Environment(start_time=1, end_time=1)
+    m = BandedVegetation(backend=backend)
+    for t in range(1, max(ref) + 1):
+        m.env.now = lambda t=t: t
+        m.execute()
+        assert np.array_equal(backend.arrays["state"], ref[t]), f"step {t}"
+    del env
+
+
+def test_banded_vegetation_row_order_option_differs():
+    m = run(BandedVegetation, 20, seed=1, cell_order="rows")
+    t = run(BandedVegetation, 20, seed=1)
+    assert m.order != t.order
+    with pytest.raises(ValueError, match="cell_order"):
+        run(BandedVegetation, 1, cell_order="spiral")

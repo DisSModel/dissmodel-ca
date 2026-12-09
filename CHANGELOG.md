@@ -15,13 +15,19 @@
 - `BandedVegetation`, `DaisyWorld` and `Influenza`: the last three models of
   TerraME `ca` 0.5.9, written from the Lua code. With them, every model of
   `ca` has a port (15 of 15). Details that decide how they can be compared
-  are in their docstrings: the order of the cells of a row in
-  `BandedVegetation` comes from Lua's `table.sort`, which does not define
-  the order of equal elements; `DaisyWorld` calls `Random{seed = 1}`, which
+  are in their docstrings: `DaisyWorld` calls `Random{seed = 1}`, which
   in TerraME resets the generator of the whole simulation, so all its runs
   are the same; `Influenza` keeps two oddities of the Lua code
   (`infected_time` never reset, a comparison with an attribute that does
   not exist).
+- `BandedVegetation` visits the cells of each row in the order TerraME gets
+  from Lua 5.3's `table.sort` (`_lua_sort.lua53_sort`), which is not stable
+  but is deterministic here; `cell_order="rows"` keeps the left-to-right
+  order of the first version. The first comparison with terrame-goldens
+  v0.2.0 (terrame-extensions-benchmark, `exploratory/`) found the
+  left-to-right order wrong from step 1; with TerraME's order, the port
+  matches the golden in every cell at every step, now a test
+  (`tests/goldens/v0.2.0/banded_vegetation.csv.gz`).
 
 ## [0.2.0] — 2026-10-22
 
