@@ -87,6 +87,14 @@ The models were checked against TerraME 2.0.1 running the `ca` package
   `Growth`, `Snow`, `InterspecificCompetition`): compared with 50 TerraME
   runs by distribution.
 
+The models and patterns added in 0.3.0 were compared with [`terrame-goldens`](https://github.com/LambdaGeo/terrame-goldens) v0.2.0 ([10.5281/zenodo.25017783](https://doi.org/10.5281/zenodo.25017783)),
+which has a golden for every model of `ca`
+(`exploratory/` of [`terrame-extensions-benchmark`](https://github.com/LambdaGeo/terrame-extensions-benchmark)):
+the eleven other Life patterns match TerraME cell by cell at every step,
+and so does `BandedVegetation` over its 20 steps (a test, against
+`tests/goldens/v0.2.0/`); `DaisyWorld` and `Influenza` agree with TerraME
+by distribution.
+
 `tests/test_goldens.py` runs these comparisons (`pytest -m golden`, about a
 minute; `DISSMODEL_GOLDEN_FULL=1` for every step and the slow ensembles).
 

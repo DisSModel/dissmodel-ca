@@ -16,6 +16,8 @@ parameters.
   state at a few steps, for seeds 1 to 50 (columns `case, value, step, seed,
   count`). For SolidDiffusion, `atom1_right` and `atom2_left` count the atoms
   past the middle column.
+- `v0.2.0/banded_vegetation.csv.gz`: the grid of BandedVegetation from
+  [`terrame-goldens`](https://github.com/LambdaGeo/terrame-goldens) v0.2.0 (DOI [10.5281/zenodo.25017783](https://doi.org/10.5281/zenodo.25017783)), at every step.
 - `reference.json`: the source version, the package commit, the steps kept
   and the SHA-256 of each source file.
 
