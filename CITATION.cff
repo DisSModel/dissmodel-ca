@@ -16,6 +16,7 @@ authors:
 version: 0.3.0
 date-released: "2026-12-09"
 license: GPL-3.0-or-later
+doi: "10.5281/zenodo.23241653"
 url: "https://github.com/DisSModel/dissmodel-ca"
 repository-code: "https://github.com/DisSModel/dissmodel-ca"
 keywords:
