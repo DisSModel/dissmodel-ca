@@ -5,7 +5,7 @@ colorFrom: green
 colorTo: blue
 sdk: docker
 app_port: 7860
-license: mit
+license: gpl-3.0
 short_description: Run the dissmodel-ca cellular automata in the browser
 ---
 

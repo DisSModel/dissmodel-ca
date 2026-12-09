@@ -1,5 +1,8 @@
 # dissmodel-ca
 
+[![PyPI](https://img.shields.io/pypi/v/dissmodel-ca)](https://pypi.org/project/dissmodel-ca/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23241653.svg)](https://doi.org/10.5281/zenodo.23241653)
+
 **Cellular Automata (CA) extension for `dissmodel`.**
 
 This library provides a collection of cellular automata models implemented using the `dissmodel` engine. It showcases the power of the framework's dual-substrate architecture, offering both vector (GeoDataFrame) and raster (NumPy) versions of classic and research models.
@@ -13,13 +16,11 @@ This library provides a collection of cellular automata models implemented using
 
 ## ⚙️ Installation
 
-The package is not on PyPI. Install it from GitHub:
-
 ```bash
-pip install git+https://github.com/DisSModel/dissmodel-ca
+pip install dissmodel-ca
 ```
 
-or, from a clone, `pip install .` (`pip install ".[examples]"` for the Streamlit apps, `pip install ".[dev]"` for the tests).
+or, for the development version, `pip install git+https://github.com/DisSModel/dissmodel-ca`; from a clone, `pip install .` (`pip install ".[examples]"` for the Streamlit apps, `pip install ".[dev]"` for the tests).
 
 ## 🚀 Usage
 
@@ -59,7 +60,7 @@ jupyter lab examples/notebooks/ca_game_of_life.ipynb
 
 | Model | Substrate | Description |
 |:---|:---|:---|
-| `GameOfLife` | Vector / Raster | Classic Conway's simulation. |
+| `GameOfLife` | Vector / Raster | Classic Conway's simulation; `initialize_terrame_pattern(name)` starts from one of the 13 patterns of TerraME's `ca` (`TERRAME_LIFE_PATTERNS`), centered as in `Life.lua`. |
 | `FireModel` | Vector / Raster | Forest fire spread with probabilistic regrowth. |
 | `Snow` | Vector | Snowfall accumulation and gravity dynamics. |
 | `Growth` | Vector | Stochastic radial growth. |
@@ -67,6 +68,9 @@ jupyter lab examples/notebooks/ca_game_of_life.ipynb
 | `Excitable` | Vector | Excitable medium waves (spiral/ring patterns). |
 | `Parasit` | Vector | Host-parasit spatial dynamics. |
 | `Interspecific` | Vector | Grass species competition model. |
+| `BandedVegetation` | Raster | Rain, runoff down a slope and plant survival (TerraME `ca`). |
+| `DaisyWorld` | Raster | Daisies that heat or cool the soil (the cellular Daisyworld of TerraME `ca`). |
+| `Influenza` | Raster + agents | Infection of a tissue, cell division and immune agents (TerraME `ca`). |
 
 ---
 
@@ -85,3 +89,18 @@ The models were checked against TerraME 2.0.1 running the `ca` package
 
 `tests/test_goldens.py` runs these comparisons (`pytest -m golden`, about a
 minute; `DISSMODEL_GOLDEN_FULL=1` for every step and the slow ensembles).
+
+## Citation
+
+If you use dissmodel-ca, please cite it with the metadata in
+[`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this
+repository"). The DOI [10.5281/zenodo.23241653](https://doi.org/10.5281/zenodo.23241653) covers every version and
+resolves to the latest one; each release also has a DOI of its own on
+Zenodo.
+
+## License
+
+GPL-3.0-or-later; see [`LICENSE`](LICENSE). The models are ports of
+TerraME's `ca` package, which is distributed under GPL-3.0, so this
+package carries the same license. Versions up to 0.2.0 were released
+under MIT.

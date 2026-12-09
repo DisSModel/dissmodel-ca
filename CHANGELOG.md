@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.3.0] — 2026-12-09
+
+- License: GPL-3.0-or-later (until 0.2.0: MIT). The models are ports of
+  TerraME's `ca` package, which is distributed under GPL-3.0.
+- Published on PyPI: `.github/workflows/publish.yml` builds the package
+  and uploads it with PyPI Trusted Publishing (no token) when a GitHub
+  release is published, as in `disslucc`.
+- `life_patterns`: the 13 Game of Life patterns of TerraME `ca` 0.5.9
+  (`data/*.life`, transcribed with their bounding boxes) as
+  `TERRAME_LIFE_PATTERNS`, with `life_pattern`, `insert_pattern` and
+  `life_grid` (ports of `getLife` and `insertPattern` of
+  `lua/LifePatterns.lua`, and of the centering in `Life.lua`).
+- `GameOfLife.initialize_terrame_pattern(name)` (vector and raster). For the
+  glider and the rPentomino, which have golden trajectories in
+  terrame-goldens v0.1.0, the centered pattern equals TerraME's step 0, and
+  the run from it matches all 100 steps. The other eleven patterns match
+  terrame-goldens v0.2.0 in every cell at every step (vector and raster).
+- `BandedVegetation`, `DaisyWorld` and `Influenza`: the last three models of
+  TerraME `ca` 0.5.9, written from the Lua code. With them, every model of
+  `ca` has a port (15 of 15). Details that decide how they can be compared
+  are in their docstrings: `DaisyWorld` calls `Random{seed = 1}`, which
+  in TerraME resets the generator of the whole simulation, so all its runs
+  are the same; `Influenza` keeps two oddities of the Lua code
+  (`infected_time` never reset, a comparison with an attribute that does
+  not exist).
+- `BandedVegetation` visits the cells of each row in the order TerraME gets
+  from Lua 5.3's `table.sort` (`_lua_sort.lua53_sort`), which is not stable
+  but is deterministic here; `cell_order="rows"` keeps the left-to-right
+  order of the first version. The first comparison with terrame-goldens
+  v0.2.0 (terrame-extensions-benchmark, `exploratory/`) found the
+  left-to-right order wrong from step 1; with TerraME's order, the port
+  matches the golden in every cell at every step, now a test
+  (`tests/goldens/v0.2.0/banded_vegetation.csv.gz`).
+
 ## [0.2.0] — 2026-10-22
 
 Six models now follow the TerraME `ca` package (https://github.com/terrame/ca),

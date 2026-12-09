@@ -1,10 +1,6 @@
 # Self-contained: build from this folder only (e.g. a Hugging Face Space).
 FROM python:3.11-slim
 
-# git: dissmodel-ca is installed from GitHub (not on PyPI)
-RUN apt-get update && apt-get install -y --no-install-recommends git \
-    && rm -rf /var/lib/apt/lists/*
-
 # Hugging Face runs the container as uid 1000
 RUN useradd -m -u 1000 user
 USER user

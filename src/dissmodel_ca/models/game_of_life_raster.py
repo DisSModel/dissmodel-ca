@@ -113,6 +113,21 @@ class GameOfLife(RasterCellularAutomaton):
         state = (rng.random(self.shape) < self.density).astype(np.int8)
         self.backend.set(self.state_attr, state)
 
+    def initialize_terrame_pattern(self, name: str | list[str]) -> None:
+        """
+        Start from one of TerraME's patterns, centered as in ``Life.lua``.
+
+        ``name`` is a key of
+        :data:`~dissmodel_ca.models.life_patterns.TERRAME_LIFE_PATTERNS` or
+        the rows of a pattern. The grid must be square.
+        """
+        from .life_patterns import life_grid
+
+        ny, nx = self.shape
+        if ny != nx:
+            raise ValueError(f"TerraME's Life uses a square grid; got {ny} x {nx}.")
+        self.backend.set(self.state_attr, life_grid(nx, name))
+
     def rule(self, arrays: dict) -> dict:
         """
         Vectorized Conway transition rule.
