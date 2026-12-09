@@ -1,7 +1,12 @@
 # Changelog
 
-## [Unreleased] — branch `feat/terrame-full-coverage`
+## [0.3.0] — 2026-12-09
 
+- License: GPL-3.0-or-later (until 0.2.0: MIT). The models are ports of
+  TerraME's `ca` package, which is distributed under GPL-3.0.
+- Published on PyPI: `.github/workflows/python-publish.yml` builds and
+  uploads the package when a GitHub release is published (the same
+  workflow as `dissmodel`).
 - `life_patterns`: the 13 Game of Life patterns of TerraME `ca` 0.5.9
   (`data/*.life`, transcribed with their bounding boxes) as
   `TERRAME_LIFE_PATTERNS`, with `life_pattern`, `insert_pattern` and
@@ -10,8 +15,8 @@
 - `GameOfLife.initialize_terrame_pattern(name)` (vector and raster). For the
   glider and the rPentomino, which have golden trajectories in
   terrame-goldens v0.1.0, the centered pattern equals TerraME's step 0, and
-  the run from it matches all 100 steps. The other eleven patterns will be
-  compared with terrame-goldens v0.2.0.
+  the run from it matches all 100 steps. The other eleven patterns match
+  terrame-goldens v0.2.0 in every cell at every step (vector and raster).
 - `BandedVegetation`, `DaisyWorld` and `Influenza`: the last three models of
   TerraME `ca` 0.5.9, written from the Lua code. With them, every model of
   `ca` has a port (15 of 15). Details that decide how they can be compared
